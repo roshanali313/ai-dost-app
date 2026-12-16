@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Dost - Smart AI Assistant</title>
+<title>AI Dost</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -13,7 +13,7 @@
 --bg:#0b1020;
 --panel:#10182b;
 --surface:#202c43;
---text:#ffffff;
+--text:#fff;
 --muted:#94a3b8;
 --border:#26334d;
 --accent:#635bff;
@@ -22,25 +22,90 @@
 
 body.light{
 --bg:#eef2ff;
---panel:#ffffff;
+--panel:#fff;
 --surface:#e5eaf5;
 --text:#172033;
 --muted:#64748b;
 --border:#d5dced;
 --accent:#5146e5;
---user:#5146e5;
 }
 
 body{
 font-family:Arial,sans-serif;
 background:var(--bg);
 color:var(--text);
-height:100vh;
-overflow:hidden;
+min-height:100vh;
+}
+
+button{cursor:pointer}
+
+.auth-screen{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.auth-card{
+width:100%;
+max-width:390px;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:18px;
+padding:25px;
+}
+
+.auth-card h1{
+text-align:center;
+margin-bottom:8px;
+}
+
+.auth-card p{
+text-align:center;
+color:var(--muted);
+margin-bottom:22px;
+}
+
+.auth-card input{
+width:100%;
+padding:14px;
+margin-bottom:12px;
+border:1px solid var(--border);
+border-radius:10px;
+background:var(--bg);
+color:var(--text);
+font-size:15px;
+}
+
+.primary-btn{
+width:100%;
+padding:13px;
+border:0;
+border-radius:10px;
+background:var(--accent);
+color:white;
+font-size:15px;
+}
+
+.switch-btn{
+width:100%;
+margin-top:16px;
+background:none;
+border:0;
+color:var(--accent);
+font-size:14px;
+}
+
+.auth-error{
+color:#ff7777;
+font-size:13px;
+margin:10px 0;
+text-align:center;
 }
 
 .app{
-display:flex;
+display:none;
 height:100vh;
 max-width:1100px;
 margin:auto;
@@ -69,7 +134,6 @@ border:0;
 padding:13px;
 border-radius:12px;
 font-size:15px;
-cursor:pointer;
 margin-bottom:20px;
 }
 
@@ -105,15 +169,15 @@ border-top:1px solid var(--border);
 padding-top:12px;
 }
 
-.theme-btn{
+.theme-btn,.logout-btn{
 width:100%;
 padding:12px;
 background:var(--surface);
 border:0;
 border-radius:10px;
 color:var(--text);
-cursor:pointer;
 font-size:14px;
+margin-bottom:8px;
 }
 
 .main{
@@ -124,12 +188,13 @@ min-width:0;
 }
 
 header{
-height:70px;
+min-height:70px;
 display:flex;
 align-items:center;
 justify-content:space-between;
-padding:0 18px;
+padding:10px 18px;
 border-bottom:1px solid var(--border);
+gap:10px;
 }
 
 .header-left{
@@ -154,6 +219,14 @@ header h2{font-size:19px}
 font-size:12px;
 color:#35d99a;
 margin-top:4px;
+}
+
+.user-email{
+font-size:11px;
+color:var(--muted);
+max-width:150px;
+overflow:hidden;
+text-overflow:ellipsis;
 }
 
 .mobile-menu{
@@ -234,7 +307,6 @@ border-radius:13px;
 background:var(--accent);
 color:white;
 font-size:21px;
-cursor:pointer;
 }
 
 .send:disabled{opacity:.5}
@@ -247,6 +319,7 @@ padding:5px 10px 12px;
 }
 
 @media(max-width:650px){
+.app{width:100%}
 .sidebar{
 position:fixed;
 z-index:5;
@@ -256,15 +329,10 @@ bottom:0;
 transition:left .2s;
 box-shadow:5px 0 20px #0003;
 }
-
 .sidebar.open{left:0}
-
 .mobile-menu{display:block}
-
 .chat{padding:15px}
-
 .welcome{padding:60px 10px}
-
 .message{max-width:92%}
 }
 </style>
@@ -272,7 +340,51 @@ box-shadow:5px 0 20px #0003;
 
 <body>
 
-<div class="app">
+<!-- LOGIN / SIGNUP -->
+
+<section class="auth-screen" id="authScreen">
+<div class="auth-card">
+
+<h1>✦ AI Dost</h1>
+<p id="authSubtitle">Apna account banayein</p>
+
+<form id="authForm">
+
+<input
+type="email"
+id="email"
+placeholder="Email address"
+autocomplete="email"
+required
+>
+
+<input
+type="password"
+id="password"
+placeholder="Password (kam az kam 6 characters)"
+autocomplete="current-password"
+minlength="6"
+required
+>
+
+<div class="auth-error" id="authError"></div>
+
+<button class="primary-btn" id="authSubmit" type="submit">
+Create Account
+</button>
+
+</form>
+
+<button class="switch-btn" id="switchAuth" type="button">
+Pehle se account hai? Login karein
+</button>
+
+</div>
+</section>
+
+<!-- MAIN APP -->
+
+<div class="app" id="app">
 
 <aside class="sidebar" id="sidebar">
 
@@ -287,11 +399,16 @@ box-shadow:5px 0 20px #0003;
 <div class="history" id="history"></div>
 
 <div class="sidebar-bottom">
+
 <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">
 ☀️ Light Mode
 </button>
-</div>
 
+<button class="logout-btn" onclick="logout()">
+Logout
+</button>
+
+</div>
 </aside>
 
 <section class="main">
@@ -299,7 +416,6 @@ box-shadow:5px 0 20px #0003;
 <header>
 
 <div class="header-left">
-
 <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
 
 <div class="logo">✦</div>
@@ -308,14 +424,15 @@ box-shadow:5px 0 20px #0003;
 <h2>AI Dost</h2>
 <div class="status">● Online Assistant</div>
 </div>
-
 </div>
+
+<div class="user-email" id="userEmail"></div>
 
 </header>
 
 <main class="chat" id="chat">
 
-<div class="welcome" id="welcome">
+<div class="welcome">
 <h1>Assalam-o-Alaikum!</h1>
 <p>Main AI Dost hoon. Aapki madad ke liye hazir hoon.</p>
 </div>
@@ -324,8 +441,10 @@ box-shadow:5px 0 20px #0003;
 
 <div class="input-area">
 
-<textarea id="message"
-placeholder="Apna sawal likhein..."></textarea>
+<textarea
+id="message"
+placeholder="Apna sawal likhein..."
+></textarea>
 
 <button class="send" id="send" onclick="sendMessage()">➤</button>
 
@@ -336,37 +455,246 @@ placeholder="Apna sawal likhein..."></textarea>
 </section>
 </div>
 
-<script>
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+signOut,
+onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+getFirestore,
+collection,
+doc,
+getDocs,
+setDoc,
+query,
+orderBy,
+serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyAZlRzGM6Fgv4RGoyenz5eaSUzTDRZMITY",
+authDomain: "ai-dost-memory.firebaseapp.com",
+projectId: "ai-dost-memory",
+storageBucket: "ai-dost-memory.firebasestorage.app",
+messagingSenderId: "808548157328",
+appId: "1:808548157328:web:f432c8aeba3d20ebaa5515",
+measurementId: "G-5RDR4T6T96"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
 
 const API_URL =
 "https://ai-dost-server-production.up.railway.app/chat";
 
+const authScreen = document.getElementById("authScreen");
+const authForm = document.getElementById("authForm");
+const authError = document.getElementById("authError");
+const authSubmit = document.getElementById("authSubmit");
+const switchAuth = document.getElementById("switchAuth");
+
+const appScreen = document.getElementById("app");
 const chat = document.getElementById("chat");
 const input = document.getElementById("message");
 const sendBtn = document.getElementById("send");
 const historyBox = document.getElementById("history");
 
+let currentUser = null;
 let conversations = [];
+let currentId = null;
+let authMode = "signup";
 
-try {
-  conversations = JSON.parse(
-    localStorage.getItem("aiDostHistory") || "[]"
-  );
-
-  if (!Array.isArray(conversations)) {
-    conversations = [];
-  }
-} catch (error) {
-  conversations = [];
+function showAuthError(message){
+authError.textContent = message;
 }
 
-let currentId = null;
+switchAuth.addEventListener("click", () => {
 
-function saveHistory(){
-localStorage.setItem(
-"aiDostHistory",
-JSON.stringify(conversations)
+authMode = authMode === "signup" ? "login" : "signup";
+
+authSubmit.textContent =
+authMode === "signup" ? "Create Account" : "Login";
+
+document.getElementById("authSubtitle").textContent =
+authMode === "signup"
+? "Apna account banayein"
+: "Apne account mein login karein";
+
+switchAuth.textContent =
+authMode === "signup"
+? "Pehle se account hai? Login karein"
+: "Naya account banana hai? Sign Up karein";
+
+showAuthError("");
+
+});
+
+authForm.addEventListener("submit", async (event) => {
+
+event.preventDefault();
+
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value;
+
+authSubmit.disabled = true;
+authSubmit.textContent = "Please wait...";
+showAuthError("");
+
+try{
+
+if(authMode === "signup"){
+
+await createUserWithEmailAndPassword(
+auth,
+email,
+password
 );
+
+}else{
+
+await signInWithEmailAndPassword(
+auth,
+email,
+password
+);
+
+}
+
+}catch(error){
+
+const messages = {
+"auth/email-already-in-use":"Is email ka account pehle se bana hua hai. Login karein.",
+"auth/invalid-email":"Email address sahi nahi hai.",
+"auth/weak-password":"Password kam az kam 6 characters ka hona chahiye.",
+"auth/invalid-credential":"Email ya password ghalat hai.",
+"auth/network-request-failed":"Internet connection check karein."
+};
+
+showAuthError(
+messages[error.code] || "Account mein masla hua: " + error.message
+);
+
+}finally{
+
+authSubmit.disabled = false;
+authSubmit.textContent =
+authMode === "signup" ? "Create Account" : "Login";
+
+}
+
+});
+
+onAuthStateChanged(auth, async (user) => {
+
+if(user){
+
+currentUser = user;
+
+authScreen.style.display = "none";
+appScreen.style.display = "flex";
+
+document.getElementById("userEmail").textContent = user.email || "";
+
+await loadConversations();
+
+}else{
+
+currentUser = null;
+conversations = [];
+currentId = null;
+
+appScreen.style.display = "none";
+authScreen.style.display = "flex";
+
+}
+
+});
+
+async function loadConversations(){
+
+if(!currentUser) return;
+
+historyBox.textContent = "Loading chats...";
+
+try{
+
+const chatsRef = collection(
+db,
+"users",
+currentUser.uid,
+"conversations"
+);
+
+const chatsQuery = query(
+chatsRef,
+orderBy("updatedAt","desc")
+);
+
+const snapshot = await getDocs(chatsQuery);
+
+conversations = snapshot.docs.map(item => ({
+id: item.id,
+title: item.data().title || "New Chat",
+messages: Array.isArray(item.data().messages)
+? item.data().messages
+: []
+}));
+
+currentId = null;
+
+renderHistory();
+showWelcome();
+
+}catch(error){
+
+console.error("Load chats error:",error);
+historyBox.textContent = "Chats load nahi ho sakin.";
+
+}
+
+}
+
+async function saveConversation(){
+
+if(!currentUser || !currentId) return;
+
+const current = getCurrent();
+
+if(!current) return;
+
+try{
+
+const chatRef = doc(
+db,
+"users",
+currentUser.uid,
+"conversations",
+currentId
+);
+
+await setDoc(chatRef,{
+title: current.title,
+messages: current.messages.slice(-100),
+updatedAt: serverTimestamp()
+},{merge:true});
+
+}catch(error){
+
+console.error("Save chat error:",error);
+
+}
+
 }
 
 function getCurrent(){
@@ -374,14 +702,17 @@ return conversations.find(c => c.id === currentId);
 }
 
 function showWelcome(){
+
 chat.innerHTML = `
-<div class="welcome" id="welcome">
+<div class="welcome">
 <h1>Assalam-o-Alaikum!</h1>
 <p>Main AI Dost hoon. Aapki madad ke liye hazir hoon.</p>
 </div>`;
+
 }
 
 function renderMessages(){
+
 chat.innerHTML = "";
 
 const current = getCurrent();
@@ -391,22 +722,27 @@ showWelcome();
 return;
 }
 
-current.messages.forEach(m => {
-addBubble(m.text,m.role);
+current.messages.forEach(message => {
+addBubble(message.text,message.role);
 });
 
 }
 
 function addBubble(text,role){
+
 const div = document.createElement("div");
 div.className = "message " + role;
 div.textContent = text;
+
 chat.appendChild(div);
 chat.scrollTop = chat.scrollHeight;
+
 return div;
+
 }
 
 function renderHistory(){
+
 historyBox.innerHTML = "";
 
 conversations.forEach(c => {
@@ -420,10 +756,13 @@ item.className =
 item.textContent = "💬 " + c.title;
 
 item.onclick = () => {
+
 currentId = c.id;
+
 renderHistory();
 renderMessages();
 closeSidebar();
+
 };
 
 historyBox.appendChild(item);
@@ -432,16 +771,19 @@ historyBox.appendChild(item);
 
 }
 
-function newChat(){
+window.newChat = function(){
+
 currentId = null;
 input.value = "";
+
 showWelcome();
 renderHistory();
 closeSidebar();
 input.focus();
-}
 
-function toggleTheme(){
+};
+
+window.toggleTheme = function(){
 
 document.body.classList.toggle("light");
 
@@ -456,65 +798,80 @@ isLight ? "light" : "dark"
 document.getElementById("themeBtn").textContent =
 isLight ? "🌙 Dark Mode" : "☀️ Light Mode";
 
-}
+};
 
 function loadTheme(){
 
-const theme =
-localStorage.getItem("aiDostTheme");
+if(localStorage.getItem("aiDostTheme") === "light"){
 
-if(theme === "light"){
 document.body.classList.add("light");
+
 document.getElementById("themeBtn").textContent =
 "🌙 Dark Mode";
-}
 
 }
 
-function toggleSidebar(){
+}
+
+window.toggleSidebar = function(){
+
 document.getElementById("sidebar")
 .classList.toggle("open");
-}
+
+};
 
 function closeSidebar(){
+
 document.getElementById("sidebar")
 .classList.remove("open");
+
 }
 
-async function sendMessage(){
+window.logout = async function(){
+
+if(!confirm("Kya aap logout karna chahte hain?")) return;
+
+await signOut(auth);
+
+};
+
+window.sendMessage = async function(){
 
 const message = input.value.trim();
 
-if(!message || sendBtn.disabled) return;
+if(!message || sendBtn.disabled || !currentUser) return;
 
 if(!currentId){
 
-currentId = Date.now().toString();
+currentId =
+crypto.randomUUID
+? crypto.randomUUID()
+: Date.now().toString();
 
 conversations.unshift({
-id:currentId,
-title:message.substring(0,35),
-messages:[]
+id: currentId,
+title: message.substring(0,35),
+messages: []
 });
 
 }
 
 const current = getCurrent();
 
-// Current message se pehle ki conversation
-const previousMessages = current.messages.map(m => ({
+const previousMessages = current.messages
+.slice(-12)
+.map(m => ({
 role: m.role === "bot" ? "assistant" : "user",
 content: m.text
 }));
 
 current.messages.push({
-role:"user",
-text:message
+role: "user",
+text: message
 });
 
-saveHistory();
+saveConversation();
 renderHistory();
-
 addBubble(message,"user");
 
 input.value = "";
@@ -551,14 +908,16 @@ role:"bot",
 text:data.reply
 });
 
-saveHistory();
+await saveConversation();
 
 }catch(error){
 
 loading.textContent =
 "Maazrat, connection mein masla hai. Dobara koshish karein.";
 
-console.error(error);
+console.error("Chat error:",error);
+
+await saveConversation();
 
 }
 
@@ -566,19 +925,18 @@ sendBtn.disabled = false;
 input.focus();
 renderHistory();
 
-}
+};
 
-input.addEventListener("keydown",function(e){
+input.addEventListener("keydown",event => {
 
-if(e.key === "Enter" && !e.shiftKey){
-e.preventDefault();
-sendMessage();
+if(event.key === "Enter" && !event.shiftKey){
+event.preventDefault();
+window.sendMessage();
 }
 
 });
 
 loadTheme();
-renderHistory();
 
 </script>
 

@@ -346,9 +346,19 @@ const input = document.getElementById("message");
 const sendBtn = document.getElementById("send");
 const historyBox = document.getElementById("history");
 
-let conversations = JSON.parse(
-localStorage.getItem("aiDostHistory") || "[]"
-);
+let conversations = [];
+
+try {
+  conversations = JSON.parse(
+    localStorage.getItem("aiDostHistory") || "[]"
+  );
+
+  if (!Array.isArray(conversations)) {
+    conversations = [];
+  }
+} catch (error) {
+  conversations = [];
+}
 
 let currentId = null;
 
@@ -491,6 +501,12 @@ messages:[]
 
 const current = getCurrent();
 
+// Current message se pehle ki conversation
+const previousMessages = current.messages.map(m => ({
+role: m.role === "bot" ? "assistant" : "user",
+content: m.text
+}));
+
 current.messages.push({
 role:"user",
 text:message
@@ -516,7 +532,10 @@ method:"POST",
 headers:{
 "Content-Type":"application/json"
 },
-body:JSON.stringify({message})
+body:JSON.stringify({
+message: message,
+messages: previousMessages
+})
 });
 
 const data = await response.json();

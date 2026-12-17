@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,326 +8,106 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 :root{
---bg:#0b1020;
---panel:#10182b;
---surface:#202c43;
---text:#fff;
---muted:#94a3b8;
---border:#26334d;
---accent:#635bff;
---user:#5146e5;
+--bg:#0b1020;--panel:#10182b;--surface:#202c43;
+--text:#fff;--muted:#94a3b8;--border:#26334d;
+--accent:#635bff;--user:#5146e5;
 }
-
 body.light{
---bg:#eef2ff;
---panel:#fff;
---surface:#e5eaf5;
---text:#172033;
---muted:#64748b;
---border:#d5dced;
+--bg:#eef2ff;--panel:#fff;--surface:#e5eaf5;
+--text:#172033;--muted:#64748b;--border:#d5dced;
 --accent:#5146e5;
 }
-
 body{
-font-family:Arial,sans-serif;
-background:var(--bg);
-color:var(--text);
-min-height:100vh;
+font-family:Arial,sans-serif;background:var(--bg);
+color:var(--text);height:100vh;height:100dvh;
 }
-
 button{cursor:pointer}
-
-.auth-screen{
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:20px;
-}
-
-.auth-card{
-width:100%;
-max-width:390px;
-background:var(--panel);
-border:1px solid var(--border);
-border-radius:18px;
-padding:25px;
-}
-
-.auth-card h1{
-text-align:center;
-margin-bottom:8px;
-}
-
-.auth-card p{
-text-align:center;
-color:var(--muted);
-margin-bottom:22px;
-}
-
-.auth-card input{
-width:100%;
-padding:14px;
-margin-bottom:12px;
-border:1px solid var(--border);
-border-radius:10px;
-background:var(--bg);
-color:var(--text);
-font-size:15px;
-}
-
-.primary-btn{
-width:100%;
-padding:13px;
-border:0;
-border-radius:10px;
-background:var(--accent);
-color:white;
-font-size:15px;
-}
-
-.switch-btn{
-width:100%;
-margin-top:16px;
-background:none;
-border:0;
-color:var(--accent);
-font-size:14px;
-}
-
-.auth-error{
-color:#ff7777;
-font-size:13px;
-margin:10px 0;
-text-align:center;
-}
-
 .app{
-display:none;
-height:100vh;
-max-width:1100px;
-margin:auto;
-background:var(--panel);
+display:flex;height:100vh;height:100dvh;
+max-width:1100px;margin:auto;background:var(--panel);
 }
-
 .sidebar{
-width:260px;
-background:var(--bg);
+width:260px;background:var(--bg);
 border-right:1px solid var(--border);
-display:flex;
-flex-direction:column;
-padding:15px;
+display:flex;flex-direction:column;padding:15px;
 }
-
-.brand{
-font-size:23px;
-font-weight:bold;
-padding:12px 5px 20px;
-}
-
+.brand{font-size:23px;font-weight:bold;padding:12px 5px 20px}
 .new-chat{
-background:var(--accent);
-color:white;
-border:0;
-padding:13px;
-border-radius:12px;
-font-size:15px;
+background:var(--accent);color:white;border:0;
+padding:13px;border-radius:12px;font-size:15px;
 margin-bottom:20px;
 }
-
-.history-title{
-color:var(--muted);
-font-size:13px;
-margin-bottom:10px;
-}
-
-.history{
-overflow-y:auto;
-flex:1;
-}
-
+.history-title{color:var(--muted);font-size:13px;margin-bottom:10px}
+.history{overflow-y:auto;flex:1}
 .history-item{
-padding:12px;
-border-radius:10px;
-margin-bottom:7px;
-cursor:pointer;
-font-size:14px;
-overflow:hidden;
-white-space:nowrap;
-text-overflow:ellipsis;
+padding:12px;border-radius:10px;margin-bottom:7px;
+cursor:pointer;font-size:14px;overflow:hidden;
+white-space:nowrap;text-overflow:ellipsis;
 }
-
-.history-item:hover,
-.history-item.active{
-background:var(--surface);
+.history-item:hover,.history-item.active{background:var(--surface)}
+.sidebar-bottom{border-top:1px solid var(--border);padding-top:12px}
+.theme-btn,.clear-btn{
+width:100%;padding:12px;background:var(--surface);
+border:0;border-radius:10px;color:var(--text);
+font-size:14px;margin-bottom:8px;
 }
-
-.sidebar-bottom{
-border-top:1px solid var(--border);
-padding-top:12px;
-}
-
-.theme-btn,.logout-btn{
-width:100%;
-padding:12px;
-background:var(--surface);
-border:0;
-border-radius:10px;
-color:var(--text);
-font-size:14px;
-margin-bottom:8px;
-}
-
-.main{
-flex:1;
-display:flex;
-flex-direction:column;
-min-width:0;
-}
-
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
 header{
-min-height:70px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:10px 18px;
-border-bottom:1px solid var(--border);
-gap:10px;
+min-height:70px;display:flex;align-items:center;
+justify-content:space-between;padding:10px 18px;
+border-bottom:1px solid var(--border);gap:10px;
 }
-
-.header-left{
-display:flex;
-align-items:center;
-gap:12px;
-}
-
+.header-left{display:flex;align-items:center;gap:12px}
 .logo{
-width:42px;
-height:42px;
-border-radius:13px;
+width:42px;height:42px;border-radius:13px;
 background:linear-gradient(135deg,#00d4ff,#6554ff);
-display:grid;
-place-items:center;
-font-size:22px;
+display:grid;place-items:center;font-size:22px;
 }
-
 header h2{font-size:19px}
-
-.status{
-font-size:12px;
-color:#35d99a;
-margin-top:4px;
-}
-
-.user-email{
-font-size:11px;
-color:var(--muted);
-max-width:150px;
-overflow:hidden;
-text-overflow:ellipsis;
-}
-
+.status{font-size:12px;color:#35d99a;margin-top:4px}
+.guest-label{font-size:12px;color:var(--muted)}
 .mobile-menu{
-display:none;
-background:var(--surface);
-color:var(--text);
-border:0;
-padding:10px;
-border-radius:9px;
-font-size:18px;
+display:none;background:var(--surface);color:var(--text);
+border:0;padding:10px;border-radius:9px;font-size:18px;
 }
-
-.chat{
-flex:1;
-overflow-y:auto;
-padding:22px;
-}
-
-.welcome{
-text-align:center;
-padding:70px 10px;
-color:var(--muted);
-}
-
-.welcome h1{
-color:var(--text);
-font-size:29px;
-margin-bottom:12px;
-}
-
+.chat{flex:1;overflow-y:auto;padding:22px}
+.welcome{text-align:center;padding:70px 10px;color:var(--muted)}
+.welcome h1{color:var(--text);font-size:29px;margin-bottom:12px}
 .message{
-padding:13px 16px;
-margin-bottom:16px;
-border-radius:15px;
-max-width:85%;
-line-height:1.7;
-white-space:pre-wrap;
+padding:13px 16px;margin-bottom:16px;border-radius:15px;
+max-width:85%;line-height:1.7;white-space:pre-wrap;
 overflow-wrap:anywhere;
 }
-
-.bot{
-background:var(--surface);
-border-bottom-left-radius:4px;
-}
-
+.bot{background:var(--surface);border-bottom-left-radius:4px}
 .user{
-background:var(--user);
-color:white;
-margin-left:auto;
+background:var(--user);color:white;margin-left:auto;
 border-bottom-right-radius:4px;
 }
-
 .input-area{
-padding:15px;
-border-top:1px solid var(--border);
-display:flex;
-gap:10px;
+padding:15px;border-top:1px solid var(--border);
+display:flex;gap:10px;
 }
-
 textarea{
-flex:1;
-resize:none;
-height:50px;
-max-height:120px;
-padding:15px;
-border-radius:14px;
-border:1px solid var(--border);
-background:var(--bg);
-color:var(--text);
-outline:none;
-font-size:15px;
+flex:1;resize:none;height:50px;max-height:120px;
+padding:15px;border-radius:14px;
+border:1px solid var(--border);background:var(--bg);
+color:var(--text);outline:none;font-size:15px;
 }
-
 .send{
-width:52px;
-border:0;
-border-radius:13px;
-background:var(--accent);
-color:white;
-font-size:21px;
+width:52px;border:0;border-radius:13px;
+background:var(--accent);color:white;font-size:21px;
 }
-
 .send:disabled{opacity:.5}
-
 footer{
-text-align:center;
-font-size:11px;
-color:var(--muted);
+text-align:center;font-size:11px;color:var(--muted);
 padding:5px 10px 12px;
 }
-
 @media(max-width:650px){
 .app{width:100%}
 .sidebar{
-position:fixed;
-z-index:5;
-left:-270px;
-top:0;
-bottom:0;
-transition:left .2s;
-box-shadow:5px 0 20px #0003;
+position:fixed;z-index:5;left:-270px;top:0;bottom:0;
+transition:left .2s;box-shadow:5px 0 20px #0003;
 }
 .sidebar.open{left:0}
 .mobile-menu{display:block}
@@ -339,55 +119,9 @@ box-shadow:5px 0 20px #0003;
 </head>
 
 <body>
-
-<!-- LOGIN / SIGNUP -->
-
-<section class="auth-screen" id="authScreen">
-<div class="auth-card">
-
-<h1>✦ AI Dost</h1>
-<p id="authSubtitle">Apna account banayein</p>
-
-<form id="authForm">
-
-<input
-type="email"
-id="email"
-placeholder="Email address"
-autocomplete="email"
-required
->
-
-<input
-type="password"
-id="password"
-placeholder="Password (kam az kam 6 characters)"
-autocomplete="current-password"
-minlength="6"
-required
->
-
-<div class="auth-error" id="authError"></div>
-
-<button class="primary-btn" id="authSubmit" type="submit">
-Create Account
-</button>
-
-</form>
-
-<button class="switch-btn" id="switchAuth" type="button">
-Pehle se account hai? Login karein
-</button>
-
-</div>
-</section>
-
-<!-- MAIN APP -->
-
 <div class="app" id="app">
 
 <aside class="sidebar" id="sidebar">
-
 <div class="brand">✦ AI Dost</div>
 
 <button class="new-chat" onclick="newChat()">
@@ -395,306 +129,80 @@ Pehle se account hai? Login karein
 </button>
 
 <div class="history-title">CHAT HISTORY</div>
-
 <div class="history" id="history"></div>
 
 <div class="sidebar-bottom">
-
 <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">
 ☀️ Light Mode
 </button>
-
-<button class="logout-btn" onclick="logout()">
-Logout
+<button class="clear-btn" onclick="clearHistory()">
+Clear Chat History
 </button>
-
 </div>
 </aside>
 
 <section class="main">
-
 <header>
-
 <div class="header-left">
 <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
-
 <div class="logo">✦</div>
-
 <div>
 <h2>AI Dost</h2>
 <div class="status">● Online Assistant</div>
 </div>
 </div>
-
-<div class="user-email" id="userEmail"></div>
-
+<div class="guest-label">Guest Mode</div>
 </header>
 
 <main class="chat" id="chat">
-
 <div class="welcome">
 <h1>Assalam-o-Alaikum!</h1>
 <p>Main AI Dost hoon. Aapki madad ke liye hazir hoon.</p>
 </div>
-
 </main>
 
 <div class="input-area">
-
-<textarea
-id="message"
-placeholder="Apna sawal likhein..."
-></textarea>
-
+<textarea id="message" placeholder="Apna sawal likhein..."></textarea>
 <button class="send" id="send" onclick="sendMessage()">➤</button>
-
 </div>
 
 <footer>AI Dost • Aapka Smart Assistant</footer>
-
 </section>
 </div>
 
-<script type="module">
-
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
-import {
-getAuth,
-createUserWithEmailAndPassword,
-signInWithEmailAndPassword,
-signOut,
-onAuthStateChanged
-}
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-import {
-getFirestore,
-collection,
-doc,
-getDocs,
-setDoc,
-query,
-orderBy,
-serverTimestamp
-}
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
-const firebaseConfig = {
-apiKey: "AIzaSyAZlRzGM6Fgv4RGoyenz5eaSUzTDRZMITY",
-authDomain: "ai-dost-memory.firebaseapp.com",
-projectId: "ai-dost-memory",
-storageBucket: "ai-dost-memory.firebasestorage.app",
-messagingSenderId: "808548157328",
-appId: "1:808548157328:web:f432c8aeba3d20ebaa5515",
-measurementId: "G-5RDR4T6T96"
-};
-
-const firebaseApp = initializeApp(firebaseConfig);
-const auth = getAuth(firebaseApp);
-const db = getFirestore(firebaseApp);
-
+<script>
 const API_URL =
 "https://ai-dost-server-production.up.railway.app/chat";
 
-const authScreen = document.getElementById("authScreen");
-const authForm = document.getElementById("authForm");
-const authError = document.getElementById("authError");
-const authSubmit = document.getElementById("authSubmit");
-const switchAuth = document.getElementById("switchAuth");
-
-const appScreen = document.getElementById("app");
 const chat = document.getElementById("chat");
 const input = document.getElementById("message");
 const sendBtn = document.getElementById("send");
 const historyBox = document.getElementById("history");
 
-let currentUser = null;
 let conversations = [];
 let currentId = null;
-let authMode = "signup";
 
-function showAuthError(message){
-authError.textContent = message;
-}
-
-switchAuth.addEventListener("click", () => {
-
-authMode = authMode === "signup" ? "login" : "signup";
-
-authSubmit.textContent =
-authMode === "signup" ? "Create Account" : "Login";
-
-document.getElementById("authSubtitle").textContent =
-authMode === "signup"
-? "Apna account banayein"
-: "Apne account mein login karein";
-
-switchAuth.textContent =
-authMode === "signup"
-? "Pehle se account hai? Login karein"
-: "Naya account banana hai? Sign Up karein";
-
-showAuthError("");
-
-});
-
-authForm.addEventListener("submit", async (event) => {
-
-event.preventDefault();
-
-const email = document.getElementById("email").value.trim();
-const password = document.getElementById("password").value;
-
-authSubmit.disabled = true;
-authSubmit.textContent = "Please wait...";
-showAuthError("");
-
+function loadConversations(){
 try{
-
-if(authMode === "signup"){
-
-await createUserWithEmailAndPassword(
-auth,
-email,
-password
-);
-
-}else{
-
-await signInWithEmailAndPassword(
-auth,
-email,
-password
-);
-
-}
-
+const saved = localStorage.getItem("aiDostConversations");
+conversations = saved ? JSON.parse(saved) : [];
+if(!Array.isArray(conversations)) conversations = [];
 }catch(error){
-
-const messages = {
-"auth/email-already-in-use":"Is email ka account pehle se bana hua hai. Login karein.",
-"auth/invalid-email":"Email address sahi nahi hai.",
-"auth/weak-password":"Password kam az kam 6 characters ka hona chahiye.",
-"auth/invalid-credential":"Email ya password ghalat hai.",
-"auth/network-request-failed":"Internet connection check karein."
-};
-
-showAuthError(
-messages[error.code] || "Account mein masla hua: " + error.message
-);
-
-}finally{
-
-authSubmit.disabled = false;
-authSubmit.textContent =
-authMode === "signup" ? "Create Account" : "Login";
-
-}
-
-});
-
-onAuthStateChanged(auth, async (user) => {
-
-if(user){
-
-currentUser = user;
-
-authScreen.style.display = "none";
-appScreen.style.display = "flex";
-
-document.getElementById("userEmail").textContent = user.email || "";
-
-await loadConversations();
-
-}else{
-
-currentUser = null;
 conversations = [];
-currentId = null;
-
-appScreen.style.display = "none";
-authScreen.style.display = "flex";
-
 }
-
-});
-
-async function loadConversations(){
-
-if(!currentUser) return;
-
-historyBox.textContent = "Loading chats...";
-
-try{
-
-const chatsRef = collection(
-db,
-"users",
-currentUser.uid,
-"conversations"
-);
-
-const chatsQuery = query(
-chatsRef,
-orderBy("updatedAt","desc")
-);
-
-const snapshot = await getDocs(chatsQuery);
-
-conversations = snapshot.docs.map(item => ({
-id: item.id,
-title: item.data().title || "New Chat",
-messages: Array.isArray(item.data().messages)
-? item.data().messages
-: []
-}));
-
-currentId = null;
-
 renderHistory();
 showWelcome();
-
-}catch(error){
-
-console.error("Load chats error:",error);
-historyBox.textContent = "Chats load nahi ho sakin.";
-
 }
 
-}
-
-async function saveConversation(){
-
-if(!currentUser || !currentId) return;
-
-const current = getCurrent();
-
-if(!current) return;
-
+function saveConversations(){
 try{
-
-const chatRef = doc(
-db,
-"users",
-currentUser.uid,
-"conversations",
-currentId
+localStorage.setItem(
+"aiDostConversations",
+JSON.stringify(conversations.slice(0,50))
 );
-
-await setDoc(chatRef,{
-title: current.title,
-messages: current.messages.slice(-100),
-updatedAt: serverTimestamp()
-},{merge:true});
-
 }catch(error){
-
-console.error("Save chat error:",error);
-
+console.error("History save error:",error);
 }
-
 }
 
 function getCurrent(){
@@ -702,158 +210,113 @@ return conversations.find(c => c.id === currentId);
 }
 
 function showWelcome(){
-
 chat.innerHTML = `
 <div class="welcome">
 <h1>Assalam-o-Alaikum!</h1>
 <p>Main AI Dost hoon. Aapki madad ke liye hazir hoon.</p>
 </div>`;
+}
 
+function addBubble(text,role){
+const div = document.createElement("div");
+div.className = "message " + role;
+div.textContent = text;
+chat.appendChild(div);
+chat.scrollTop = chat.scrollHeight;
+return div;
 }
 
 function renderMessages(){
-
 chat.innerHTML = "";
-
 const current = getCurrent();
 
-if(!current || current.messages.length === 0){
+if(!current || !current.messages.length){
 showWelcome();
 return;
 }
 
-current.messages.forEach(message => {
-addBubble(message.text,message.role);
-});
-
-}
-
-function addBubble(text,role){
-
-const div = document.createElement("div");
-div.className = "message " + role;
-div.textContent = text;
-
-chat.appendChild(div);
-chat.scrollTop = chat.scrollHeight;
-
-return div;
-
+current.messages.forEach(m => addBubble(m.text,m.role));
 }
 
 function renderHistory(){
-
 historyBox.innerHTML = "";
 
 conversations.forEach(c => {
-
 const item = document.createElement("div");
-
-item.className =
-"history-item" +
+item.className = "history-item" +
 (c.id === currentId ? " active" : "");
-
 item.textContent = "💬 " + c.title;
 
 item.onclick = () => {
-
 currentId = c.id;
-
 renderHistory();
 renderMessages();
 closeSidebar();
-
 };
 
 historyBox.appendChild(item);
-
 });
-
 }
 
 window.newChat = function(){
-
 currentId = null;
 input.value = "";
-
 showWelcome();
 renderHistory();
 closeSidebar();
 input.focus();
-
 };
 
 window.toggleTheme = function(){
-
 document.body.classList.toggle("light");
+const light = document.body.classList.contains("light");
 
-const isLight =
-document.body.classList.contains("light");
-
-localStorage.setItem(
-"aiDostTheme",
-isLight ? "light" : "dark"
-);
+localStorage.setItem("aiDostTheme",light ? "light" : "dark");
 
 document.getElementById("themeBtn").textContent =
-isLight ? "🌙 Dark Mode" : "☀️ Light Mode";
-
+light ? "🌙 Dark Mode" : "☀️ Light Mode";
 };
 
 function loadTheme(){
-
 if(localStorage.getItem("aiDostTheme") === "light"){
-
 document.body.classList.add("light");
-
-document.getElementById("themeBtn").textContent =
-"🌙 Dark Mode";
-
+document.getElementById("themeBtn").textContent = "🌙 Dark Mode";
+}
 }
 
-}
+window.clearHistory = function(){
+if(!confirm("Kya aap tamam chat history delete karna chahte hain?")) return;
+
+conversations = [];
+currentId = null;
+saveConversations();
+renderHistory();
+showWelcome();
+};
 
 window.toggleSidebar = function(){
-
-document.getElementById("sidebar")
-.classList.toggle("open");
-
+document.getElementById("sidebar").classList.toggle("open");
 };
 
 function closeSidebar(){
-
-document.getElementById("sidebar")
-.classList.remove("open");
-
+document.getElementById("sidebar").classList.remove("open");
 }
 
-window.logout = async function(){
-
-if(!confirm("Kya aap logout karna chahte hain?")) return;
-
-await signOut(auth);
-
-};
-
 window.sendMessage = async function(){
-
 const message = input.value.trim();
 
-if(!message || sendBtn.disabled || !currentUser) return;
+if(!message || sendBtn.disabled) return;
 
 if(!currentId){
-
-currentId =
-crypto.randomUUID
+currentId = crypto.randomUUID
 ? crypto.randomUUID()
 : Date.now().toString();
 
 conversations.unshift({
-id: currentId,
-title: message.substring(0,35),
-messages: []
+id:currentId,
+title:message.substring(0,35),
+messages:[]
 });
-
 }
 
 const current = getCurrent();
@@ -861,16 +324,13 @@ const current = getCurrent();
 const previousMessages = current.messages
 .slice(-12)
 .map(m => ({
-role: m.role === "bot" ? "assistant" : "user",
-content: m.text
+role:m.role === "bot" ? "assistant" : "user",
+content:m.text
 }));
 
-current.messages.push({
-role: "user",
-text: message
-});
+current.messages.push({role:"user",text:message});
 
-saveConversation();
+saveConversations();
 renderHistory();
 addBubble(message,"user");
 
@@ -878,20 +338,16 @@ input.value = "";
 sendBtn.disabled = true;
 
 const loading = addBubble(
-"AI Dost jawab tayyar kar raha hai...",
-"bot"
+"AI Dost jawab tayyar kar raha hai...","bot"
 );
 
 try{
-
 const response = await fetch(API_URL,{
 method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
+headers:{"Content-Type":"application/json"},
 body:JSON.stringify({
-message: message,
-messages: previousMessages
+message:message,
+messages:previousMessages
 })
 });
 
@@ -908,37 +364,28 @@ role:"bot",
 text:data.reply
 });
 
-await saveConversation();
-
 }catch(error){
-
 loading.textContent =
-"Maazrat! AI Dost se rabta nahi ho saka. Barah-e-karam internet check karke dobara koshish karein.";
-
+"Maazrat! AI Dost se rabta nahi ho saka. Internet check karke dobara koshish karein.";
 console.error("Chat error:",error);
-
-await saveConversation();
-
 }
 
+current.messages = current.messages.slice(-100);
+saveConversations();
 sendBtn.disabled = false;
 input.focus();
 renderHistory();
-
 };
 
 input.addEventListener("keydown",event => {
-
 if(event.key === "Enter" && !event.shiftKey){
 event.preventDefault();
 window.sendMessage();
 }
-
 });
 
 loadTheme();
-
+loadConversations();
 </script>
-
 </body>
 </html>
